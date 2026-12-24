@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,"><title>KICKVAULT — Sneaker Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Bebas+Neue&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}body{font-family:Archivo,system-ui,sans-serif;background:#f2f0e9;color:#0a0a0a;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button,input,select{font:inherit}button{cursor:pointer;min-height:40px}img{display:block;max-width:100%}
+.ticker{background:#d8ff3d;border-bottom:3px solid #0a0a0a;overflow:hidden;white-space:nowrap;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px;padding:9px 0}
+.ticker div{display:inline-block;animation:tick 22s linear infinite}@keyframes tick{to{transform:translateX(-50%)}}
+nav{position:sticky;top:0;z-index:50;background:#0a0a0a;color:#fff;display:flex;align-items:center;gap:26px;padding:14px clamp(16px,4vw,48px)}
+.logo{font-family:"Bebas Neue";font-size:34px;letter-spacing:2px}.logo span{color:#d8ff3d}
+nav a{color:#ddd;text-decoration:none;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.06em}nav a:hover{color:#d8ff3d}
+.sp{flex:1}.bagbtn{background:#d8ff3d;border:0;padding:10px 18px;font-weight:900;text-transform:uppercase;clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.hero{background:#0a0a0a;color:#fff;position:relative;overflow:hidden}
+.hero:before{content:"KICKVAULT";position:absolute;font-family:"Bebas Neue";font-size:clamp(120px,22vw,330px);line-height:.8;color:transparent;-webkit-text-stroke:2px #262626;top:18px;left:-10px;white-space:nowrap;pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:30px;max-width:1320px;margin:auto;padding:clamp(36px,6vw,80px) clamp(16px,4vw,48px) 70px;align-items:center}
+.tag{display:inline-block;background:#ff3b30;color:#fff;font-family:"JetBrains Mono";font-weight:700;padding:7px 12px;transform:rotate(-2deg);font-size:13px}
+h1{font-family:"Bebas Neue";font-size:clamp(76px,11vw,168px);line-height:.84;letter-spacing:1px;margin:18px 0}h1 em{font-style:normal;color:#d8ff3d}h1 .out{color:transparent;-webkit-text-stroke:2.5px #fff}
+.lede{color:#c9c9c9;font-size:18px;line-height:1.6;max-width:520px}
+.price-row{display:flex;align-items:baseline;gap:14px;margin:24px 0 6px}.price{font-size:clamp(28px,7vw,38px);white-space:nowrap;font-weight:900}.old{white-space:nowrap;color:#888;text-decoration:line-through;font-weight:700}.save{background:#d8ff3d;color:#000;font-weight:900;padding:4px 9px;font-size:13px}
+.label{font-family:"JetBrains Mono";font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#aaa;margin:20px 0 10px}
+.dots{display:flex;gap:12px}.dot{width:44px;height:44px;border-radius:50%;border:3px solid #444;padding:0}.dot.on{border-color:#d8ff3d;transform:scale(1.12)}
+.sizes{display:flex;flex-wrap:wrap;gap:9px}.size{background:transparent;color:#fff;border:2px solid #444;padding:10px 16px;font-weight:800;min-width:56px}.size.on{background:#d8ff3d;color:#000;border-color:#d8ff3d}.size:disabled{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.big{background:#d8ff3d;border:0;font-weight:900;text-transform:uppercase;padding:17px 30px;font-size:16px;clip-path:polygon(12px 0,100% 0,calc(100% - 12px) 100%,0 100%)}.ghost{background:transparent;color:#fff;border:2px solid #fff;font-weight:900;text-transform:uppercase;padding:15px 26px}
+.stage{position:relative}.stage-bg{position:absolute;inset:6% 0;background:var(--stage,#d8ff3d);clip-path:polygon(12% 0,100% 6%,88% 100%,0 92%);transition:background .4s}
+.stage img{position:relative;width:100%;aspect-ratio:1;object-fit:cover;clip-path:polygon(12% 0,100% 6%,88% 100%,0 92%);transform:scale(.94) rotate(-2deg);transition:transform .5s}
+.stage:hover img{transform:scale(.98) rotate(0)}
+.stage .chip{position:absolute;z-index:2;right:4%;bottom:9%;background:#fff;color:#000;font-weight:900;padding:12px 16px;transform:rotate(-3deg);box-shadow:6px 6px 0 #000}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);background:#d8ff3d;border-block:3px solid #000}
+.stats div{padding:22px;text-align:center;border-right:3px solid #000}.stats div:last-child{border:0}.stats b{font-family:"Bebas Neue";font-size:42px;display:block;line-height:1}.stats span{font-family:"JetBrains Mono";font-size:12px;text-transform:uppercase}
+section{max-width:1320px;margin:auto;padding:clamp(48px,7vw,90px) clamp(16px,4vw,48px)}
+.sec-head{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:30px}
+h2{font-family:"Bebas Neue";font-size:clamp(52px,7vw,92px);line-height:.9}h2 em{font-style:normal;color:#ff3b30}
+.filters{display:flex;gap:9px;flex-wrap:wrap}.filt{background:#fff;border:2.5px solid #000;padding:10px 18px;font-weight:900;text-transform:uppercase;box-shadow:4px 4px 0 #000}.filt.on{background:#000;color:#d8ff3d}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.card{background:#fff;border:3px solid #000;box-shadow:7px 7px 0 #000;overflow:hidden;display:flex;flex-direction:column;transition:transform .25s}.card:hover{transform:translate(-3px,-5px) rotate(-.5deg)}
+.card .ph{position:relative;overflow:hidden}.card img{width:100%;aspect-ratio:4/3.4;object-fit:cover;transition:transform .5s}.card:hover img{transform:scale(1.08)}
+.badge{position:absolute;top:12px;left:-4px;background:#ff3b30;color:#fff;font-family:"JetBrains Mono";font-weight:700;font-size:12px;padding:6px 12px;transform:rotate(-3deg)}
+.card .bd{padding:18px;display:flex;flex-direction:column;gap:6px;flex:1}.cat{font-family:"JetBrains Mono";font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#777}
+.card h3{font-size:21px;font-weight:900}.card p{color:#555;font-size:14px;line-height:1.5;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.card .pr{font-size:20px;font-weight:900}
+.add{background:#000;color:#d8ff3d;border:0;font-weight:900;padding:11px 16px;text-transform:uppercase}.add:active{transform:scale(.96)}
+.labwrap{background:#0a0a0a;color:#fff}.lab{display:grid;grid-template-columns:1.1fr .9fr;gap:44px;align-items:center}
+.lab h2 em{color:#d8ff3d}.lab p{color:#bbb;line-height:1.65}
+.canvas{background:#161616;border:3px solid #d8ff3d;padding:26px;position:relative}.canvas svg{width:100%;height:auto}
+.swatches{display:flex;gap:10px;flex-wrap:wrap}.sw{width:42px;height:42px;border-radius:50%;border:3px solid #555;padding:0}.sw.on{border-color:#d8ff3d;transform:scale(1.12)}
+.labprice{font-size:34px;font-weight:900;margin:22px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}.split img{width:100%;aspect-ratio:4/3;object-fit:cover;border:3px solid #000;box-shadow:10px 10px 0 #d8ff3d}
+.split p{color:#444;line-height:1.7;font-size:17px;margin:16px 0}
+table{width:100%;border-collapse:collapse;background:#fff;border:3px solid #000;box-shadow:7px 7px 0 #000}th,td{padding:13px 16px;text-align:left;border-bottom:2px solid #eee}th{background:#000;color:#d8ff3d;font-family:"JetBrains Mono";font-size:13px;text-transform:uppercase}
+.drop{background:#ff3b30;color:#fff;text-align:center}.drop h2{color:#fff}.count{display:flex;gap:14px;justify-content:center;margin:28px 0;flex-wrap:wrap}
+.count div{background:#000;min-width:96px;padding:18px 10px}.count b{font-family:"Bebas Neue";font-size:56px;display:block;line-height:1;color:#d8ff3d}.count span{font-family:"JetBrains Mono";font-size:11px;text-transform:uppercase}
+footer{background:#000;color:#999;padding:44px clamp(16px,4vw,48px);display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}footer .logo{color:#fff}
+.drawer{position:fixed;inset:0;z-index:90;display:none}.drawer.open{display:block}.veil{position:absolute;inset:0;background:rgba(0,0,0,.65)}
+.panel{position:absolute;right:0;top:0;bottom:0;width:min(430px,94vw);background:#f2f0e9;border-left:4px solid #000;padding:24px;overflow:auto;padding-bottom:max(24px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+.panel h3{font-family:"Bebas Neue";font-size:44px}.x{float:right;background:#000;color:#fff;border:0;width:42px;height:42px;font-size:20px}
+.item{display:flex;gap:14px;background:#fff;border:2.5px solid #000;padding:12px;margin:14px 0}.item img{width:74px;height:74px;object-fit:cover}.item b{display:block}.item small{color:#666}
+.qty{display:flex;align-items:center;gap:8px;margin-top:8px}.qty button{width:34px;height:34px;border:2px solid #000;background:#d8ff3d;font-weight:900}
+.total{display:flex;justify-content:space-between;font-size:22px;font-weight:900;border-top:3px solid #000;padding-top:16px;margin-top:18px}
+.panel input{width:100%;padding:13px;border:2.5px solid #000;margin:7px 0;background:#fff}
+.wide{width:100%;margin-top:14px}.empty{text-align:center;color:#666;padding:40px 0;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,90px);background:#000;color:#d8ff3d;font-weight:900;padding:15px 24px;z-index:120;transition:transform .35s;border:2px solid #d8ff3d;max-width:92vw;text-align:center}.toast.show{transform:translate(-50%,0)}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,1fr)}.hero-in,.lab,.split{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.stats div{border-bottom:3px solid #000}nav a{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.count div{min-width:70px}.count b{font-size:40px}h1{font-size:82px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="ticker"><div id="tick"></div></div>
+<nav><div class="logo">KICK<span>VAULT</span></div><a href="#shop">Shop</a><a href="#lab">Custom Lab</a><a href="#store">Store</a><a href="#drop">Next Drop</a><div class="sp"></div><button class="bagbtn" onclick="openBag()">Bag (<span id="count">0</span>)</button></nav>
+
+<header class="hero"><div class="hero-in">
+<div>
+<span class="tag">NEW DROP — VOLT PACK 04</span>
+<h1>RUN<br><span class="out">THE</span> <em>CITY.</em></h1>
+<p class="lede">Feather-light knit, a sole that bites the road, and colourways loud enough to hear. Pick your colour, lock your size — we ship anywhere in Pakistan.</p>
+<div class="price-row"><span class="price" id="heroPrice">Rs 18,499</span><span class="old">Rs 24,999</span><span class="save">SAVE 26%</span></div>
+<div class="label">Colourway — <span id="cwName">Phantom Black</span></div>
+<div class="dots" id="dots"></div>
+<div class="label">Size (UK) — <span id="sizeHint">pick one</span></div>
+<div class="sizes" id="sizes"></div>
+<div class="cta"><button class="big" onclick="addHero()">Add to bag →</button><a href="#shop"><button class="ghost">Shop all kicks</button></a></div>
+</div>
+<div class="stage"><div class="stage-bg" id="stageBg"></div><img id="heroImg" src="assets/img1.jpg" alt="Phantom Black running sneaker floating on black"><div class="chip" id="heroChip">PHANTOM BLACK · UK 7–12</div></div>
+</div></header>
+
+<div class="stats"><div><b>48H</b><span>Dispatch</span></div><div><b>7-DAY</b><span>Size exchange</span></div><div><b>COD</b><span>Cash on delivery</span></div><div><b>100%</b><span>Original stock</span></div></div>
+
+<section id="shop"><div class="sec-head"><h2>THE <em>LINE-UP</em></h2>
+<div class="filters" id="filters"></div></div>
+<div class="grid" id="grid"></div></section>
+
+<div class="labwrap" id="lab"><section><div class="lab">
+<div><h2>BUILD YOURS<br>IN THE <em>LAB</em></h2><p style="margin-top:16px">One silhouette, your rules. Paint the upper, sole and laces, watch it change live, then add your one-of-one pair to the bag. Custom pairs are made to order in 5–7 days.</p>
+<div class="label">Upper</div><div class="swatches" data-part="upper"></div>
+<div class="label">Sole</div><div class="swatches" data-part="sole"></div>
+<div class="label">Laces + swoosh stripe</div><div class="swatches" data-part="lace"></div>
+<div class="labprice" id="labPrice">Rs 21,999</div>
+<button class="big" onclick="addCustom()">Add my custom pair →</button></div>
+<div class="canvas">
+<svg viewBox="0 0 640 300" role="img" aria-label="Custom sneaker preview">
+<path id="svgUpper" d="M40 210 C60 150 120 140 190 128 C260 116 300 70 350 58 C390 49 420 78 470 96 C540 120 600 150 612 190 C616 205 606 214 588 215 L70 222 C48 222 36 220 40 210 Z" fill="#d8ff3d" stroke="#000" stroke-width="5"/>
+<path d="M300 92 C340 78 380 92 420 112 L400 132 C365 114 332 106 300 112 Z" fill="#0a0a0a" opacity=".18"/>
+<path id="svgStripe" d="M150 205 C260 160 420 140 590 178 L596 196 C430 162 270 182 165 218 Z" fill="#ff3b30"/>
+<g id="svgLaces" stroke="#0a0a0a" stroke-width="9" stroke-linecap="round"><path d="M330 84 L368 104"/><path d="M362 74 L400 94"/><path d="M394 72 L430 94"/><path d="M426 80 L458 102"/></g>
+<path id="svgSole" d="M34 224 L616 216 C626 216 630 226 626 238 C620 254 600 260 570 261 L90 266 C52 266 30 252 30 236 C30 228 30 224 34 224 Z" fill="#ffffff" stroke="#000" stroke-width="5"/>
+<path d="M60 246 L600 240" stroke="#000" stroke-width="4" stroke-dasharray="14 10" opacity=".35"/>
+</svg>
+<div class="label" style="text-align:center" id="labSummary">Volt upper · White sole · Red stripe</div>
+</div></div></section></div>
+
+<section id="store"><div class="split">
+<img src="assets/img2.jpg" alt="Sneaker wall inside the KickVault store">
+<div><h2>THE VAULT<br><em>IN PERSON</em></h2>
+<p>Three walls of heat, a try-on track down the middle, and staff who actually run in what they sell. Come feel the foam before you commit — walk-ins welcome, no appointment.</p>
+<p><strong>Open daily</strong> 11 AM – 11 PM<br><strong>Exchange desk</strong> — wrong size? Swap in store within 7 days, tags on.</p>
+<table><tr><th>UK</th><th>EU</th><th>Foot (cm)</th></tr>
+<tr><td>7</td><td>40</td><td>25.0</td></tr><tr><td>8</td><td>41</td><td>25.7</td></tr><tr><td>9</td><td>42.5</td><td>26.5</td></tr><tr><td>10</td><td>44</td><td>27.1</td></tr><tr><td>11</td><td>45</td><td>27.9</td></tr></table>
+</div></div></section>
+
+<div class="drop" id="drop"><section>
+<span class="tag" style="background:#000">LIMITED · 300 PAIRS</span>
+<h2 style="margin-top:16px">NEXT DROP: CRIMSON COURT</h2>
+<p style="font-weight:600">When the clock hits zero, the vault opens. Reserve now and your pair is held for 24 hours.</p>
+<div class="count"><div><b id="cd">00</b><span>Days</span></div><div><b id="ch">00</b><span>Hours</span></div><div><b id="cm">00</b><span>Mins</span></div><div><b id="cs">00</b><span>Secs</span></div></div>
+<button class="big" onclick="reserve()">Reserve my pair — Rs 19,999</button>
+</section></div>
+
+<footer><div class="logo">KICK<span style="color:#d8ff3d">VAULT</span></div><div>Running · Street · Court — one category, done properly.</div><div>Cash on delivery · 7-day size exchange</div></footer>
+
+<div class="drawer" id="drawer"><div class="veil" onclick="closeBag()"></div>
+<aside class="panel"><button class="x" onclick="closeBag()" aria-label="Close bag">×</button><h3>YOUR BAG</h3>
+<div id="items"></div>
+<div id="checkout" style="display:none">
+<div class="total"><span>Total</span><span id="total">Rs 0</span></div>
+<div class="label" style="color:#555">Delivery details</div>
+<input id="cName" placeholder="Your name"><input id="cPhone" placeholder="Phone / WhatsApp number"><input id="cAddr" placeholder="Delivery address">
+<button class="big wide" onclick="placeOrder()">Place order — pay on delivery</button>
+<button class="ghost wide" style="color:#000;border-color:#000" onclick="copySlip()">Copy order slip</button>
+<div id="slip" style="white-space:pre-wrap;background:#fff;border:2.5px dashed #000;padding:14px;margin-top:14px;display:none;font-family:'JetBrains Mono';font-size:13px"></div>
+</div></aside></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var fmt=function(n){return "Rs "+n.toLocaleString("en-PK")};
+document.getElementById("tick").textContent=("FREE DELIVERY OVER RS 15,000 ✦ CASH ON DELIVERY ✦ 7-DAY SIZE EXCHANGE ✦ NEW VOLT PACK LIVE ✦ ").repeat(4);
+
+/* HERO COLOURWAYS */
+var colourways=[
+ {name:"Phantom Black",img:"assets/img1.jpg",bg:"#d8ff3d",dot:"#111",price:18499},
+ {name:"Retro Red Court",img:"assets/img3.jpg",bg:"#ff3b30",dot:"#e01a22",price:16999},
+ {name:"Volt Blue Runner",img:"assets/img4.jpg",bg:"#22a7ff",dot:"#0e9be8",price:19999},
+ {name:"Solar Yellow",img:"assets/img5.jpg",bg:"#ffd21f",dot:"#ffd21f",price:17499}];
+var cw=0,size=null,soldOut=[6];
+var dots=document.getElementById("dots");
+colourways.forEach(function(c,i){var b=document.createElement("button");b.className="dot"+(i===0?" on":"");b.style.background=c.dot;b.setAttribute("aria-label",c.name);b.onclick=function(){cw=i;document.querySelectorAll(".dot").forEach(function(d,j){d.classList.toggle("on",j===i)});
+ document.getElementById("heroImg").src=c.img;document.getElementById("heroImg").alt=c.name+" sneaker";
+ document.getElementById("stageBg").style.background=c.bg;document.getElementById("cwName").textContent=c.name;
+ document.getElementById("heroPrice").textContent=fmt(c.price);
+ document.getElementById("heroChip").textContent=c.name.toUpperCase()+" · UK 7–12";};dots.appendChild(b)});
+var sizesEl=document.getElementById("sizes");
+[6,7,8,9,10,11,12].forEach(function(s){var b=document.createElement("button");b.className="size";b.textContent="UK "+s;
+ if(soldOut.indexOf(s)>-1){b.disabled=true;b.title="Sold out"}
+ b.onclick=function(){size=s;document.querySelectorAll(".size").forEach(function(x){x.classList.remove("on")});b.classList.add("on");document.getElementById("sizeHint").textContent="UK "+s+" locked"};sizesEl.appendChild(b)});
+
+/* PRODUCTS */
+var products=[
+ {n:"Phantom Black",c:"Running",p:18499,img:"assets/img1.jpg",d:"Knit upper, carbon-feel plate, night-run reflective sole.",b:"BEST SELLER"},
+ {n:"Retro Red Court",c:"Court",p:16999,img:"assets/img3.jpg",d:"Retro court profile in suede and nylon. Gum sole grip.",b:"NEW"},
+ {n:"Volt Blue Runner",c:"Running",p:19999,img:"assets/img4.jpg",d:"Max-cushion foam stack for long, soft kilometres.",b:""},
+ {n:"Solar Yellow",c:"Street",p:17499,img:"assets/img5.jpg",d:"Chunky sculpted sole, head-turning solar knit.",b:"HOT"},
+ {n:"Triple Black Duo",c:"Street",p:15999,img:"assets/img6.jpg",d:"All-black everything. The pair that goes with anything.",b:""},
+ {n:"Studio White",c:"Court",p:14999,img:"assets/img7.jpg",d:"Clean white leather low-top. Minimal, goes everywhere.",b:""},
+ {n:"Forest Step",c:"Street",p:16499,img:"assets/img8.jpg",d:"Deep-green suede with gum sole, worn-in comfort.",b:"NEW"},
+ {n:"Scarlet Mesh",c:"Running",p:13999,img:"assets/img9.jpg",d:"Breathable scarlet mesh, featherweight daily trainer.",b:"-20%"}];
+var cats=["All","Running","Street","Court"],activeCat="All";
+var fEl=document.getElementById("filters");
+cats.forEach(function(c){var b=document.createElement("button");b.className="filt"+(c==="All"?" on":"");b.textContent=c;
+ b.onclick=function(){activeCat=c;document.querySelectorAll(".filt").forEach(function(x){x.classList.toggle("on",x===b)});renderGrid()};fEl.appendChild(b)});
+function renderGrid(){var g=document.getElementById("grid");g.innerHTML="";
+ products.forEach(function(p,i){if(activeCat!=="All"&&p.c!==activeCat)return;
+  var d=document.createElement("article");d.className="card";
+  d.innerHTML='<div class="ph"><img src="'+p.img+'" alt="'+p.n+' sneaker">'+(p.b?'<span class="badge">'+p.b+'</span>':'')+'</div><div class="bd"><span class="cat">'+p.c+'</span><h3>'+p.n+'</h3><p>'+p.d+'</p><div class="row"><span class="pr">'+fmt(p.p)+'</span><button class="add">Add +</button></div></div>';
+  d.querySelector(".add").onclick=function(){addToBag(p.n+" (UK 9)",p.p,p.img)};g.appendChild(d)})}
+renderGrid();
+
+/* CUSTOM LAB */
+var palette=[["Volt","#d8ff3d"],["Crimson","#ff3b30"],["Sky","#22a7ff"],["Solar","#ffd21f"],["Black","#161616"],["White","#ffffff"],["Grape","#8b5cf6"],["Forest","#1d7a4f"]];
+var lab={upper:palette[0],sole:palette[5],lace:palette[1]};
+document.querySelectorAll(".swatches").forEach(function(box){var part=box.getAttribute("data-part");
+ palette.forEach(function(col){var b=document.createElement("button");b.className="sw"+(lab[part][1]===col[1]?" on":"");b.style.background=col[1];b.setAttribute("aria-label",col[0]);
+  b.onclick=function(){lab[part]=col;box.querySelectorAll(".sw").forEach(function(x){x.classList.remove("on")});b.classList.add("on");paintLab()};box.appendChild(b)})});
+function paintLab(){document.getElementById("svgUpper").setAttribute("fill",lab.upper[1]);
+ document.getElementById("svgSole").setAttribute("fill",lab.sole[1]);
+ document.getElementById("svgStripe").setAttribute("fill",lab.lace[1]);
+ document.getElementById("svgLaces").setAttribute("stroke",lab.lace[1]);
+ document.getElementById("labSummary").textContent=lab.upper[0]+" upper · "+lab.sole[0]+" sole · "+lab.lace[0]+" stripe";
+ var extra=(lab.upper[0]==="Grape"||lab.lace[0]==="Grape")?1500:0;
+ document.getElementById("labPrice").textContent=fmt(21999+extra)}
+paintLab();
+function addCustom(){var extra=(lab.upper[0]==="Grape"||lab.lace[0]==="Grape")?1500:0;
+ addToBag("Custom Lab ("+lab.upper[0]+"/"+lab.sole[0]+"/"+lab.lace[0]+")",21999+extra,"assets/img5.jpg")}
+
+/* BAG */
+var bag=[];
+function addHero(){if(!size){toast("Pehle size select karo — UK 7 se 11");document.getElementById("sizes").scrollIntoView({behavior:"smooth",block:"center"});return}
+ addToBag(colourways[cw].name+" (UK "+size+")",colourways[cw].price,colourways[cw].img)}
+function reserve(){addToBag("Crimson Court — DROP RESERVE (UK 9)",19999,"assets/img3.jpg")}
+function addToBag(name,price,img){var f=bag.filter(function(x){return x.name===name})[0];
+ if(f)f.qty++;else bag.push({name:name,price:price,img:img,qty:1});
+ renderBag();toast(name+" bag me add ho gaya ✓")}
+function renderBag(){var n=bag.reduce(function(a,x){return a+x.qty},0);
+ document.getElementById("count").textContent=n;
+ var box=document.getElementById("items");box.innerHTML="";
+ document.getElementById("checkout").style.display=bag.length?"block":"none";
+ if(!bag.length){box.innerHTML='<div class="empty">Bag khaali hai.<br>Koi heat pick karo, phir yahan milegi.</div>';return}
+ bag.forEach(function(x,i){var d=document.createElement("div");d.className="item";
+  d.innerHTML='<img src="'+x.img+'" alt=""><div style="flex:1"><b>'+x.name+'</b><small>'+fmt(x.price)+' each</small><div class="qty"><button aria-label="Less">−</button><strong>'+x.qty+'</strong><button aria-label="More">+</button></div></div><strong>'+fmt(x.price*x.qty)+'</strong>';
+  var btns=d.querySelectorAll(".qty button");
+  btns[0].onclick=function(){x.qty--;if(x.qty<1)bag.splice(i,1);renderBag()};
+  btns[1].onclick=function(){x.qty++;renderBag()};box.appendChild(d)});
+ document.getElementById("total").textContent=fmt(bag.reduce(function(a,x){return a+x.price*x.qty},0))}
+renderBag();
+function openBag(){document.getElementById("drawer").classList.add("open")}
+function closeBag(){document.getElementById("drawer").classList.remove("open")}
+function slipText(){var lines=["KICKVAULT — ORDER SLIP","----------------------"];
+ bag.forEach(function(x){lines.push(x.qty+" × "+x.name+" — "+fmt(x.price*x.qty))});
+ lines.push("----------------------","TOTAL: "+fmt(bag.reduce(function(a,x){return a+x.price*x.qty},0))+" (Cash on Delivery)");
+ var nm=document.getElementById("cName").value,ph=document.getElementById("cPhone").value,ad=document.getElementById("cAddr").value;
+ if(nm)lines.push("Name: "+nm);if(ph)lines.push("Phone: "+ph);if(ad)lines.push("Address: "+ad);
+ return lines.join("\n")}
+function placeOrder(){var nm=document.getElementById("cName").value.trim(),ph=document.getElementById("cPhone").value.trim(),ad=document.getElementById("cAddr").value.trim();
+ if(!nm||!ph||!ad){toast("Name, phone aur address — teeno bharo");return}
+ var s=document.getElementById("slip");s.style.display="block";
+ s.textContent=slipText()+"\n\nOrder confirm! Delivery 2–4 din, payment cash on delivery.";toast("Order place ho gaya ✓ Slip neeche hai")}
+function copySlip(){var t=slipText();
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast("Order slip copy ho gayi ✓")},function(){showSlip()})}else showSlip()}
+function showSlip(){var s=document.getElementById("slip");s.style.display="block";s.textContent=slipText()}
+var toastTimer;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("show");
+ clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2600)}
+
+/* COUNTDOWN — next Friday 8 PM */
+function nextDrop(){var d=new Date();d.setHours(20,0,0,0);var add=(5-d.getDay()+7)%7;if(add===0&&d<new Date())add=7;d.setDate(d.getDate()+add);return d}
+var target=nextDrop();
+setInterval(function(){var ms=Math.max(0,target-new Date());var s=Math.floor(ms/1000);
+ var pad=function(n){return String(n).padStart(2,"0")};
+ document.getElementById("cd").textContent=pad(Math.floor(s/86400));
+ document.getElementById("ch").textContent=pad(Math.floor(s%86400/3600));
+ document.getElementById("cm").textContent=pad(Math.floor(s%3600/60));
+ document.getElementById("cs").textContent=pad(s%60)},500);
+</script></body></html>
